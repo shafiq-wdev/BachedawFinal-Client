@@ -1,0 +1,12 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/login/page": "/login",
+  "/browse/page": "/browse",
+  "/listings/[id]/page": "/listings/[id]",
+  "/register/page": "/register",
+  "/page": "/",
+  "/unauthorized/page": "/unauthorized",
+  "/dashboard/seller/page": "/dashboard/seller",
+  "/dashboard/user/page": "/dashboard/user",
+  "/dashboard/admin/page": "/dashboard/admin"
+}
