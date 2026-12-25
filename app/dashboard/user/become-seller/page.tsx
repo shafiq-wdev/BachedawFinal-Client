@@ -10,6 +10,9 @@ export default function BecomeSeller() {
   const { data } = useSession();
   const user = data?.user as { sellerStatus?: string } | undefined;
   const { toast } = useToast();
+  const [businessName, setBusinessName] = useState("");
+  const [businessDescription, setBusinessDescription] = useState("");
+  const [nidOrDocument, setNidOrDocument] = useState("");
   const [note, setNote] = useState("");
   const [documents, setDocuments] = useState("");
   const [loading, setLoading] = useState(false);
@@ -20,7 +23,13 @@ export default function BecomeSeller() {
     try {
       await api("/applications", {
         method: "POST",
-        body: JSON.stringify({ note, documents: documents ? documents.split(",").map((d) => d.trim()) : [] }),
+        body: JSON.stringify({
+          businessName,
+          businessDescription,
+          nidOrDocument,
+          note,
+          documents: documents ? documents.split(",").map((d) => d.trim()) : [],
+        }),
       });
       toast("Application submitted", "success");
     } catch (e: any) {
@@ -41,7 +50,10 @@ export default function BecomeSeller() {
         <p className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-sm">You are an approved seller. Manage listings from the seller dashboard.</p>
       ) : (
         <form onSubmit={submit} className="mt-6 max-w-lg space-y-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <textarea className="w-full rounded-xl border border-slate-300 px-4 py-3 placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="Why do you want to sell?" value={note} onChange={(e) => setNote(e.target.value)} required />
+          <input className="w-full rounded-xl border border-slate-300 px-4 py-3 placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="Business name" value={businessName} onChange={(e) => setBusinessName(e.target.value)} required />
+          <textarea className="w-full rounded-xl border border-slate-300 px-4 py-3 placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="Business description" value={businessDescription} onChange={(e) => setBusinessDescription(e.target.value)} required />
+          <input className="w-full rounded-xl border border-slate-300 px-4 py-3 placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="NID / document number" value={nidOrDocument} onChange={(e) => setNidOrDocument(e.target.value)} required />
+          <textarea className="w-full rounded-xl border border-slate-300 px-4 py-3 placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="Why do you want to sell?" value={note} onChange={(e) => setNote(e.target.value)} />
           <input className="w-full rounded-xl border border-slate-300 px-4 py-3 placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="Document URLs (comma separated)" value={documents} onChange={(e) => setDocuments(e.target.value)} />
           <button disabled={loading} className="btn-primary">{loading ? "Submitting…" : "Submit application"}</button>
         </form>

@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { api } from "@/lib/api";
 import { ListingSkeleton, EmptyState } from "@/components/Skeleton";
 
-type Listing = { _id: string; title: string; price: number; category?: { name: string }; condition: string; location?: string };
+type Listing = { _id: string; title: string; price: number; description?: string; images?: string[]; category?: { name: string }; condition: string; location?: string; seller?: { name?: string } };
 type Category = { _id: string; name: string; slug: string };
 
 export default function Home() {
@@ -15,8 +15,9 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api<{ items: Listing[] }>("/listings?limit=8&sort=newest")
-      .then((r) => setListings(r.items))
+    api<{ items: Listing[] }>("/listings?limit=8&featured=true")
+      .then((r) => (r.items?.length ? setListings(r.items) : api<{ items: Listing[] }>("/listings?limit=8&sort=newest").then((r2) => setListings(r2.items))))
+      .catch(() => setListings([]))
       .catch(() => setListings([]))
       .finally(() => setLoading(false));
     api<Category[]>("/categories")
@@ -81,13 +82,21 @@ export default function Home() {
             {listings.map((l, i) => (
               <Link key={l._id} href={`/listings/${l._id}`} className={`colorful-card ${["pink","purple","blue","emerald","amber"][i % 5]}`}>
                 <div className="aspect-square w-full rounded-xl bg-slate-100 mb-3 relative overflow-hidden">
-                  <div className="absolute inset-0 flex items-center justify-center text-slate-400 text-sm font-medium">Image</div>
+                  {l.images?.[0] ? (
+                    <img src={l.images[0]} alt={l.title} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-slate-400 text-sm font-medium">No image</div>
+                  )}
                 </div>
                 <h3 className="font-semibold">{l.title}</h3>
-                <p className="mt-1 text-xs text-slate-500">
-                  {l.category?.name} · {l.condition}
-                </p>
-                <p className="mt-2 font-bold text-blue-600">${l.price}</p>
+                {l.description && <p className="mt-1 text-xs text-slate-500 line-clamp-2">{l.description}</p>}
+                <p className="mt-1 text-xs text-slate-500">{l.category?.name} · {l.seller?.name}</p>
+                <div className="mt-2 flex items-center justify-between">
+                  <p className="font-bold text-blue-600">${l.price}</p>
+                  <span className="text-xs rounded-full bg-slate-200 px-2 py-0.5">{l.condition}</span>
+                </div>
+                {l.location && <p className="mt-1 text-xs text-slate-400">{l.location}</p>}
+                <span className="mt-3 inline-block text-xs font-semibold text-blue-600">View Details →</span>
               </Link>
             ))}
           </div>
