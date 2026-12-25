@@ -1,8 +1,8 @@
-// File: D:\BachedawFinal\client\app\register\page.tsx
-import * as entry from '../../../../app/register/page.js'
+// File: D:\BachedawFinal\client\app\browse\page.tsx
+import * as entry from '../../../../app/browse/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
-type TEntry = typeof import('../../../../app/register/page.js')
+type TEntry = typeof import('../../../../app/browse/page.js')
 
 type SegmentParams<T extends Object = any> = T extends Record<string, any>
   ? { [K in keyof T]: T[K] extends string ? string | string[] | undefined : never }
