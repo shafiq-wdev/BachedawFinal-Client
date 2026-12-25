@@ -3,6 +3,7 @@ import "./globals.css";
 import Providers from "./providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BechedawAssistant from "@/components/BechedawAssistant";
 
 export const metadata: Metadata = {
   title: "Bechedaw",
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
           <main>{children}</main>
           <Footer />
+          <BechedawAssistant />
         </Providers>
       </body>
     </html>

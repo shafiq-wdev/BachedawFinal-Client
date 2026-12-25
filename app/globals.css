@@ -32,6 +32,54 @@ a {
   text-decoration: none;
 }
 
+/* Colorful design tokens */
+.colorful-card {
+  @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-1;
+}
+.colorful-card:hover {
+  border-color: #cbd5e1;
+}
+.colorful-card.pink { border-color: #fce7f3; }
+.colorful-card.pink:hover { border-color: #f9a8d4; }
+.colorful-card.purple { border-color: #f3e8ff; }
+.colorful-card.purple:hover { border-color: #c4b5fd; }
+.colorful-card.blue { border-color: #dbeafe; }
+.colorful-card.blue:hover { border-color: #bfdbfe; }
+.colorful-card.emerald { border-color: #d1fae5; }
+.colorful-card.emerald:hover { border-color: #86efac; }
+.colorful-card.amber { border-color: #fef3c7; }
+.colorful-card.amber:hover { border-color: #fde68a; }
+
+.btn-primary {
+  @apply rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-2.5 text-white font-semibold shadow-lg hover:from-blue-700 hover:to-indigo-700 transition transform hover:-translate-y-0.5 active:scale-95;
+}
+.btn-outline {
+  @apply rounded-xl border border-slate-300 px-6 py-2.5 font-semibold hover:bg-slate-50 transition;
+}
+.btn-ghost {
+  @apply rounded-xl px-6 py-2.5 font-semibold text-slate-600 hover:bg-slate-100 transition;
+}
+
+.section-head {
+  @apply mb-8 flex items-center justify-between;
+}
+.section-head h2 {
+  @apply text-2xl font-extrabold tracking-tight;
+}
+.section-head .view-all {
+  @apply text-sm font-semibold text-blue-600 hover:underline;
+}
+
+.badge {
+  @apply inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-semibold;
+}
+.badge.pink { @apply border-pink-200 bg-pink-50 text-pink-700; }
+.badge.purple { @apply border-purple-200 bg-purple-50 text-purple-700; }
+.badge.blue { @apply border-blue-200 bg-blue-50 text-blue-700; }
+.badge.emerald { @apply border-emerald-200 bg-emerald-50 text-emerald-700; }
+.badge.amber { @apply border-amber-200 bg-amber-50 text-amber-700; }
+.badge.slate { @apply border-slate-200 bg-slate-50 text-slate-700; }
+
 .skeleton {
   position: relative;
   overflow: hidden;

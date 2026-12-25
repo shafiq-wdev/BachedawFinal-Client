@@ -105,12 +105,14 @@ function BrowseContent() {
           ? Array.from({ length: 6 }).map((_, i) => <ListingSkeleton key={i} />)
           : listings.length === 0
             ? <div className="md:col-span-3"><EmptyState title="No listings found" message="Adjust your filters or try a different search." /></div>
-            : listings.map((l) => (
-                <Link key={l._id} href={`/listings/${l._id}`} className="rounded-xl border border-slate-200 p-4 hover:shadow">
-                  <div className="aspect-video w-full rounded-lg bg-slate-100" />
+            : listings.map((l, i) => (
+                <Link key={l._id} href={`/listings/${l._id}`} className={`colorful-card ${["pink","purple","blue","emerald","amber"][i % 5]}`}>
+                  <div className="aspect-video w-full rounded-xl bg-slate-100 mb-3 relative overflow-hidden">
+                    <div className="absolute inset-0 flex items-center justify-center text-slate-400 text-xs font-medium">Image</div>
+                  </div>
                   <h2 className="mt-3 font-semibold">{l.title}</h2>
                   <p className="text-sm text-slate-500">{l.category?.name} · {l.condition}{l.location ? ` · ${l.location}` : ""}</p>
-                  <p className="mt-1 font-bold">${l.price}</p>
+                  <p className="mt-1 font-bold text-blue-600">${l.price}</p>
                 </Link>
               ))}
       </div>
