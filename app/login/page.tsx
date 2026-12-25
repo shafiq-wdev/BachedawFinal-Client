@@ -19,12 +19,22 @@ export default function Login() {
     setLoading(true);
     try {
       const res = await authClient.signIn.email({ email, password });
-      if (res.error) throw new Error(res.error.message ?? "Login failed");
+      if (res.error) throw new Error(res.error.message ?? "Invalid email or password");
       toast("Welcome back", "success");
       router.push(role === "seller" ? "/dashboard/seller" : "/dashboard/user");
     } catch (err: any) {
-      toast(err.message || "Login failed", "error");
+      toast(err?.message || "Invalid email or password", "error");
     } finally {
+      setLoading(false);
+    }
+  };
+
+  const googleLogin = async () => {
+    setLoading(true);
+    try {
+      await authClient.signIn.social({ provider: "google", callbackURL: role === "seller" ? "/dashboard/seller" : "/dashboard/user" });
+    } catch (err: any) {
+      toast(err?.message || "Google login failed", "error");
       setLoading(false);
     }
   };
@@ -39,10 +49,13 @@ export default function Login() {
           <option value="user">Buyer</option>
           <option value="seller">Seller</option>
         </select>
-        <button disabled={loading} className="w-full rounded-lg bg-blue-600 px-4 py-2 text-white disabled:opacity-50">
-          {loading ? "Signing in…" : "Sign in"}
+      <button disabled={loading} className="w-full rounded-lg bg-blue-600 px-4 py-2 text-white disabled:opacity-50">
+            {loading ? "Signing in…" : "Sign in"}
+          </button>
+        </form>
+        <button onClick={googleLogin} disabled={loading} className="mt-3 w-full rounded-lg border px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-50">
+          Continue with Google
         </button>
-      </form>
       <p className="mt-4 text-sm">
         New here? <Link href="/register" className="text-blue-600">Create an account</Link>
       </p>
