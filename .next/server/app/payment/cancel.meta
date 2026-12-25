@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/payment/layout,_N_T_/payment/cancel/layout,_N_T_/payment/cancel/page,_N_T_/payment/cancel"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/9a00a77fb9b4cf48487720cc66915c91880dd2b8801b16a6c8a671ac9dd3e5e4/$/payment/cancel",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/payment/cancel/page"
+    },
+    "isFallback": false
+  }
+}

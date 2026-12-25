@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/admin/layout,_N_T_/dashboard/admin/sellers/layout,_N_T_/dashboard/admin/sellers/page,_N_T_/dashboard/admin/sellers"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/65146cc142c3eea9dc8d69e2010d57e04cbce46a5922ebbcb83ff578b53beb88/$/dashboard/admin/sellers",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/dashboard/admin/sellers/page"
+    },
+    "isFallback": false
+  }
+}

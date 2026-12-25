@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/user/layout,_N_T_/dashboard/user/orders/layout,_N_T_/dashboard/user/orders/page,_N_T_/dashboard/user/orders"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/88a78ba0d3c82b60bba24a6efcfdac53e8fb772197fb1b775836fb29bfa386b8/$/dashboard/user/orders",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/dashboard/user/orders/page"
+    },
+    "isFallback": false
+  }
+}

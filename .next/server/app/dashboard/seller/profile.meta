@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/seller/layout,_N_T_/dashboard/seller/profile/layout,_N_T_/dashboard/seller/profile/page,_N_T_/dashboard/seller/profile"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/f4829e5b333b15eb38b2e4be18c56a631b42dc4aa573a742ad8abe372fd3182d/$/dashboard/seller/profile",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/dashboard/seller/profile/page"
+    },
+    "isFallback": false
+  }
+}
